@@ -38,7 +38,7 @@ def test_dag_imports_with_airflow():
     except TypeError:
         bag = DagBag(dag_folder=str(ROOT / "dags"))
     assert bag.import_errors == {}
-    dag = bag.get_dag("nyc_taxi_elt")
+    dag = bag.dags["nyc_taxi_elt"]  # in-memory; get_dag() needs the Airflow metadata DB
     assert sorted(dag.task_ids) == sorted(EXPECTED_TASKS)
     for upstream, downstream in zip(EXPECTED_TASKS[:-1], EXPECTED_TASKS[1:], strict=True):
         assert dag.get_task(upstream).downstream_task_ids == {downstream}
