@@ -33,7 +33,10 @@ def test_dag_imports_with_airflow():
     except ImportError:
         from airflow.models import DagBag
 
-    bag = DagBag(dag_folder=str(ROOT / "dags"), include_examples=False)
+    try:  # Airflow 2 / early 3 accept include_examples; newer 3.x removed it
+        bag = DagBag(dag_folder=str(ROOT / "dags"), include_examples=False)
+    except TypeError:
+        bag = DagBag(dag_folder=str(ROOT / "dags"))
     assert bag.import_errors == {}
     dag = bag.get_dag("nyc_taxi_elt")
     assert sorted(dag.task_ids) == sorted(EXPECTED_TASKS)
