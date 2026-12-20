@@ -1,5 +1,7 @@
 # data-pipeline-dbt-airflow
 
+[![CI](https://github.com/veerankyvijay/data-pipeline-dbt-airflow/actions/workflows/ci.yml/badge.svg)](https://github.com/veerankyvijay/data-pipeline-dbt-airflow/actions/workflows/ci.yml)
+
 An ELT data pipeline on free NYC taxi open data:
 **Python extract → DuckDB raw layer → dbt star schema (staging, intermediate, marts,
 incremental fact) → dbt tests + pandera checks → Parquet on Amazon S3 (boto3, tested with moto)**,
